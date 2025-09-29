@@ -1,0 +1,51 @@
+{% extends 'main_header.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #0e508a, hsl(206, 88%, 87%));
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+    }
+
+    .login-container {
+        background: rgba(255, 255, 255, 0.55);
+        padding: 40px;
+        border-radius: 15px;
+        margin: 80px auto;
+        max-width: 500px;
+
+    }
+    label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="login-container">
+    <h2 class="text-center text-info mb-4">ADD COURSE</h2>
+    <form action="{% url 'add_course' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label">Course Name</label>
+            <div class="col-sm-8">
+                <input type="text" name="course_name" id="course_name" class="form-control"
+                    placeholder="Enter course name" required>
+            </div>
+        </div>
+
+        <div class="form-group row">
+            <label class="col-sm-4 col-form-label">Course Fee</label>
+            <div class="col-sm-8 mb-4">
+                <input type="number" name="course_fee" id="course_fee" class="form-control"
+                    placeholder="Enter course fee" required>
+            </div>
+
+            <button type="submit" class="btn btn-info btn-block d-block mx-auto w-50">ADD</button>
+
+    </form>
+</div>
+{% endblock %}

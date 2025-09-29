@@ -1,0 +1,93 @@
+{% extends 'main_header.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #c0e1fb, #0e508a);
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+    }
+
+    .reg-container {
+        background: rgba(255, 255, 255, 0.55);
+        padding: 40px;
+        border-radius: 15px;
+        margin: 80px auto;
+        max-width: 900px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #0e508a;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #0e508a;
+        color: #fff;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+        background: rgba(0, 0, 0, 0.05);
+    }
+
+    .btn {
+        padding: 5px 10px;
+        font-size: 14px;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="reg-container">
+    <h1>STUDENT DETAILS</h1>
+    <div class="table-responsive">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student Name</th>
+                    <th>Address</th>
+                    <th>Age</th>
+                    <th>Joining Date</th>
+                    <th>Course</th>
+                    <th>Course Fee</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in students %}
+                <tr>
+                    <td>{{s.student_name}}</td>
+                    <td>{{s.student_address}}</td>
+                    <td>{{s.student_age}}</td>
+                    <td>{{s.joining_date}}</td>
+                    <td>{{s.courses.course_name}}</td>
+                    <td>{{s.courses.fee}}</td>
+                    <td>
+                        <a href="{% url 'edit' s.id %}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        <a href="{% url 'deletepage' s.id %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
